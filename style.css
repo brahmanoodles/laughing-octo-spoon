@@ -1,0 +1,70 @@
+body {
+    margin: 20px;
+    /*
+    Challenge:
+    Find a web safe font you like, and add it 
+    to your card.
+    */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.avatar {
+    width: 150px;
+    border-radius: 10px;
+}
+
+/* Fade + slide in on load */
+.card {
+    width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    background: #7B9E87;
+    color: #F8F2DC;
+    border-bottom: 10px solid #B6BE9C;
+    border-radius: 20px;
+
+    opacity: 0;
+    transform: translateY(20px);
+    animation: cardIn 0.8s ease-out forwards;
+}
+
+/* Smooth image hover */
+.avatar {
+    width: 150px;
+    border-radius: 4px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 18px rgba(0,0,0,0.25);
+}
+
+/* Subtle text fade in */
+.card h3, 
+.card p, 
+.card h4 {
+    opacity: 0;
+    animation: textIn 0.7s ease-out forwards;
+}
+
+.card h3 { animation-delay: 0.2s; }
+.card p  { animation-delay: 0.35s; }
+.card h4 { animation-delay: 0.5s; }
+
+/* Keyframes */
+@keyframes cardIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textIn {
+    to {
+        opacity: 1;
+    }
+}
